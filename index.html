@@ -336,6 +336,51 @@ main{max-width:1180px;margin:0 auto;padding:14px 20px 60px;
   color:rgba(255,255,255,.85);font-size:13.5px;letter-spacing:3px;white-space:nowrap}
 .petal{position:absolute;top:-34px;pointer-events:none;animation:petalFall ease-in-out infinite}
 @keyframes petalFall{to{transform:translateY(112vh) rotate(340deg)}}
+/* 节气事件模式 */
+.fx-item{position:absolute;transform:scale(0) translateY(16px);
+  transition:transform .55s cubic-bezier(.3,1.7,.5,1);
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));pointer-events:none;z-index:2}
+.term.event .fx-item{transform:scale(1) translateY(0)}
+.term-ground{position:absolute;bottom:-8%;left:-12%;width:124%;height:24%;
+  border-radius:50% 50% 0 0;opacity:0;transition:opacity 1s .2s;z-index:1}
+.term.event .term-ground{opacity:1}
+.term-caption{position:absolute;left:50%;top:calc(62% + 80px);transform:translateX(-50%);
+  color:#fff;font-family:var(--font-disp);font-size:clamp(15px,2.4vw,19px);letter-spacing:4px;
+  opacity:0;transition:opacity .9s .6s;white-space:nowrap;z-index:3;
+  text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.term.event .term-caption{opacity:.95}
+.term-glow{position:absolute;left:50%;top:42%;width:72vmin;height:72vmin;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 65%);
+  opacity:0;transition:opacity 1.2s;z-index:0;pointer-events:none}
+.term.event .term-glow{opacity:1}
+/* 丁未小羊客串（节气事件模式） */
+.term-goat{position:absolute;left:8%;bottom:11%;font-size:clamp(34px,6vw,54px);z-index:4;
+  pointer-events:none;opacity:0;transition:opacity .5s .5s;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.3))}
+.term.event .term-goat{opacity:1;animation:goatHop 1.5s .4s ease-in-out infinite}
+@keyframes goatHop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+/* 理想汽车 · 回家彩蛋 */
+.li-badge{display:inline-flex;align-items:center;gap:6px;vertical-align:8px;margin-left:12px;
+  padding:4px 12px 4px 5px;border-radius:999px;background:#242A38;color:#fff;
+  font-family:var(--font-disp);font-size:clamp(13px,1.6vw,16px);letter-spacing:2px;
+  box-shadow:0 4px 10px rgba(40,50,80,.28);transform:rotate(-2deg)}
+.li-badge .tx-mini{width:26px;height:26px;flex:none}
+.li-badge i{font-style:normal;background:#fff;color:#242A38;border-radius:7px;
+  padding:1px 8px;font-weight:700;letter-spacing:0;font-size:.95em}
+.liauto{position:absolute;bottom:5%;left:-28%;z-index:5;pointer-events:none;
+  animation:liDrive 7.2s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes liDrive{0%{left:-28%;transform:translateY(0)}6%{transform:translateY(-4px)}12%{transform:translateY(0)}
+  30%{transform:translateY(-3px)}36%{transform:translateY(0)}60%{left:70%}100%{left:116%;transform:translateY(0)}}
+.liauto .bubble{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:#FFFDF9;color:var(--ink);font-family:var(--font-disp);font-size:14px;letter-spacing:2px;
+  padding:7px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.liauto .bubble::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%) rotate(45deg);
+  width:10px;height:10px;background:#FFFDF9;border-radius:2px}
+.liauto svg{display:block;width:min(220px,42vw);height:auto}
+.liauto .beam{position:absolute;left:-34px;bottom:16px;width:44px;height:22px;
+  background:radial-gradient(ellipse at right,rgba(255,214,110,.75),transparent 70%);
+  animation:beamFlick .9s ease-in-out infinite alternate}
+@keyframes beamFlick{to{opacity:.55}}
 /* toast */
 #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);z-index:90;background:var(--ink);
   color:#FFF6E9;padding:12px 22px;border-radius:999px;font-size:14px;transition:transform .4s cubic-bezier(.3,1.2,.4,1);max-width:88vw;text-align:center}
@@ -364,8 +409,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 44px;color:var(--ink-soft);
       <circle cx="60" cy="106" r="5" fill="#FFC94D" stroke="#C98A2B" stroke-width="1.6"/>
     </svg>
     <div class="title">
-      <h1>二〇二七 · <em>丁未羊年</em> 氛围日历</h1>
-      <p>点红印章进节日，点绿印章进节气 —— 共 365 份小期待</p>
+      <h1>二〇二七 · <em>丁未羊年</em> 氛围日历<span class="li-badge"><svg class="tx-mini" viewBox="0 0 120 120" aria-hidden="true"><circle cx="42" cy="52" r="13" fill="#FDFCF9"/><circle cx="78" cy="52" r="13" fill="#FDFCF9"/><circle cx="31" cy="66" r="13" fill="#FDFCF9"/><circle cx="89" cy="66" r="13" fill="#FDFCF9"/><circle cx="27" cy="82" r="13" fill="#FDFCF9"/><circle cx="93" cy="82" r="13" fill="#FDFCF9"/><circle cx="40" cy="96" r="13" fill="#FDFCF9"/><circle cx="80" cy="96" r="13" fill="#FDFCF9"/><circle cx="60" cy="100" r="13" fill="#FDFCF9"/><circle cx="60" cy="74" r="33" fill="#FDFCF9"/><ellipse cx="50" cy="70" rx="6.2" ry="9" fill="#5A4633"/><ellipse cx="70" cy="70" rx="6.2" ry="9" fill="#5A4633"/><circle cx="52" cy="66.5" r="2.2" fill="#fff"/><circle cx="72" cy="66.5" r="2.2" fill="#fff"/><path d="M24 48 Q60 34 96 48 Q84 54 60 54 Q36 54 24 48 Z" fill="#8A6543"/><path d="M38 46 Q40 20 60 17 Q82 19 84 42 Q60 35 38 46 Z" fill="#7A5836"/></svg><i>Li</i>理想相伴</span></h1>
+      <p>点红印章进节日，点绿印章进节气 —— 共 365 份小期待，一路理想相伴</p>
     </div>
     <div class="clockbox">
       <div class="clock"><span class="dot"></span><span id="clockText">--:--:--</span><span id="clockDate"></span></div>
@@ -634,6 +679,36 @@ function petalLayer(stage, n, ch){
   }
   stage.insertAdjacentHTML('beforeend', h);
 }
+/* 理想同学（参考官网形象：白色绒毛圆球 + 棕色大眼睛 + 小棕帽） */
+function txInner(){
+  const fluff = [[60,46],[42,52],[78,52],[31,66],[89,66],[27,82],[93,82],[38,96],[82,96],[52,102],[68,102],[60,104]];
+  return fluff.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#FDFCF9"/>`).join('')
+    + `<circle cx="60" cy="74" r="33" fill="#FDFCF9"/>
+    <circle cx="24" cy="80" r="8.5" fill="#F1EDE4"/><circle cx="96" cy="80" r="8.5" fill="#F1EDE4"/>
+    <ellipse cx="50" cy="70" rx="6.2" ry="9" fill="#5A4633"/><ellipse cx="70" cy="70" rx="6.2" ry="9" fill="#5A4633"/>
+    <circle cx="52" cy="66.5" r="2.2" fill="#fff"/><circle cx="72" cy="66.5" r="2.2" fill="#fff"/>
+    <path d="M24 48 Q60 34 96 48 Q84 54 60 54 Q36 54 24 48 Z" fill="#8A6543"/>
+    <path d="M38 46 Q40 20 60 17 Q82 19 84 42 Q60 35 38 46 Z" fill="#7A5836"/>
+    <path d="M32 45 Q60 37 88 45" stroke="#6B4C2E" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+}
+/* 理想汽车驶过彩蛋：理想同学开车回家 */
+function idealDrive(stage, msg){
+  const old = stage.querySelector('.liauto'); if (old) old.remove();
+  const el = document.createElement('div'); el.className = 'liauto';
+  el.innerHTML = `<div class="bubble">${msg||'理想，到家了 🏠'}</div><div class="beam"></div>
+    <svg viewBox="0 0 220 84" aria-hidden="true">
+      <path d="M14 54 Q16 34 40 30 L74 14 Q86 8 112 8 L150 10 Q172 12 188 28 Q208 32 210 48 Q210 58 200 58 L22 58 Q14 58 14 54 Z" fill="#F5F1E8" stroke="#C9C2B4" stroke-width="2.5"/>
+      <path d="M78 18 Q88 13 108 13 L108 30 L62 30 Z" fill="#2E2A4A"/>
+      <path d="M114 13 L146 15 Q160 17 172 28 L114 28 Z" fill="#2E2A4A"/>
+      <g transform="translate(62,2) scale(.28)">${txInner()}</g>
+      <circle cx="60" cy="58" r="15" fill="#26232F"/><circle cx="60" cy="58" r="6.5" fill="#B9BFCF"/>
+      <circle cx="164" cy="58" r="15" fill="#26232F"/><circle cx="164" cy="58" r="6.5" fill="#B9BFCF"/>
+      <rect x="96" y="40" width="26" height="13" rx="3" fill="#242A38"/>
+      <text x="101" y="50" font-size="10" fill="#fff" font-weight="bold">Li</text>
+      <rect x="200" y="42" width="8" height="8" rx="2.5" fill="#E4574C"/>
+    </svg>`;
+  stage.appendChild(el); setTimeout(()=>el.remove(), 7600);
+}
 
 const SCENES = {
 /* —— 春节：大雪 + 贴对联 + 放鞭炮 —— */
@@ -656,6 +731,7 @@ const SCENES = {
     <div class="foot">
       <button class="act" id="cjPaste">🧧 贴春联</button>
       <button class="act" id="cjBoom">🧨 放一挂鞭炮</button>
+      <button class="act" id="cjDrive">🚙 开理想回家</button>
     </div></div>`},
   init(root){
     const sc = root.querySelector('.sc-cj'), stage = root.querySelector('#cjStage');
@@ -666,6 +742,10 @@ const SCENES = {
       sc.classList.toggle('pasted', pasted);
       e.target.textContent = pasted ? '✅ 春联已贴好' : '🧧 再贴一次春联';
       if (pasted) pop('ding');
+    });
+    root.querySelector('#cjDrive').addEventListener('click', ()=>{
+      idealDrive(stage, '喜羊踏雪 · 理想到家 🏠');
+      pop('ding'); toast('理想到站 —— 回家过年！');
     });
     let booms = 0, timer = null;
     root.querySelector('#cjBoom').addEventListener('click', ()=>{
@@ -865,7 +945,7 @@ const SCENES = {
     <div class="foot"><button class="act" id="zqCut">🌕 分月饼给想念的人</button></div></div>`},
   init(root){
     const stage = root.querySelector('.stage');
-    root.querySelector('#zqMoon').addEventListener('click', ()=>{ toast('月亮圆了，你那边呢？🌕'); pop('ding'); });
+    root.querySelector('#zqMoon').addEventListener('click', ()=>{ idealDrive(stage, '千里共婵娟 · 理想伴归途 🌕'); toast('月亮圆了，理想送你回家 🌕'); pop('ding'); });
     root.querySelector('#zqCut').addEventListener('click', e=>{
       const cake = root.querySelector('#zqCake');
       cake.style.transform = 'translateX(-50%) scale(1.25) rotate(-12deg)';
@@ -939,56 +1019,97 @@ function confetti(stage){
 }
 
 /* ===== 二十四节气氛围（模板场景） ===== */
-/* h:主视觉 amb:氛围粒子(rain/snow/petal:emoji/sun/stars) bg:渐变 act:[按钮,反馈语] flash:春雷闪光 */
+/* h:主视觉 h2:事件后变身 amb:氛围粒子 bg:渐变 act:[按钮,反馈语] fx:事件弹出元素 cap:事件字幕 g:地面(snow/grass/water) flash:春雷闪光 */
 const TERMS_META = {
-  '小寒':{h:'⛄',v:'小寒大寒，冻成一团',amb:'snow',bg:['#41547E','#6E86B4'],act:['🔥 抱个暖炉','暖炉咕嘟，手心先暖了']},
-  '大寒':{h:'🧊',v:'寒夜客来茶当酒，竹炉汤沸火初红',amb:'snow',bg:['#37476B','#5E77A8'],act:['🍵 围炉煮茶','茶沸了，大寒也暖']},
-  '立春':{h:'🌱',v:'律回岁晚冰霜少，春到人间草木知',amb:'petal:🌿',bg:['#5E9B6E','#8FCB9F'],act:['🪴 种下一颗种子','春天发芽啦']},
-  '雨水':{h:'🌂',v:'好雨知时节，当春乃发生',amb:'rain',bg:['#4E7E8A','#7FB0B8'],act:['🌧️ 再下一场春雨','雨丝斜斜，草色遥看近却无']},
-  '惊蛰':{h:'⚡',v:'微雨众卉新，一雷惊蛰始',amb:'rain',bg:['#4A5A7E','#6E7FA8'],act:['🥁 敲一声春雷','轰——小虫子们醒啦'],flash:1},
-  '春分':{h:'🌸',v:'春分雨脚落声微，柳岸斜风带客归',amb:'petal:🌸',bg:['#B0607A','#E0949F'],act:['🥚 竖蛋挑战','蛋立住了！春分限定成就']},
-  '谷雨':{h:'🍵',v:'谷雨春光晓，山川黛色青',amb:'rain',bg:['#4E8A60','#7FB069'],act:['🫖 泡一盏谷雨茶','新茶入杯，春天回甘']},
-  '立夏':{h:'🍒',v:'绿树阴浓夏日长，楼台倒影入池塘',amb:'petal:🍃',bg:['#3E8E6E','#6FBF9A'],act:['🥚 挂上蛋兜','蛋兜挂好，立夏不疰夏']},
-  '小满':{h:'🌾',v:'小满温和夏意浓，麦秋苗秀雨蒙蒙',amb:'petal:🌿',bg:['#A8802F','#D9B45B'],act:['👀 看看麦穗','麦粒渐满，将熟未熟刚刚好']},
-  '芒种':{h:'🌱',v:'时雨及芒种，四野皆插秧',amb:'rain',bg:['#4E9B6E','#7FC29B'],act:['🌾 插一把秧苗','秧苗立正，等着夏天交作业']},
-  '夏至':{h:'🍜',v:'东边日出西边雨，道是无晴却有晴',amb:'sun',bg:['#D9822B','#F5C97B'],act:['🥢 吃碗凉面','夏至面，吸溜一口长长的夏天']},
-  '小暑':{h:'🍉',v:'温风忽已到，蝉鸣渐次高',amb:'sun',bg:['#3FA096','#7EC8C0'],act:['🔪 切个西瓜','咔嚓！中间最甜那块归你']},
-  '大暑':{h:'🍦',v:'万木此受烁，蝉声噪树林',amb:'sun',bg:['#2E8B87','#5FB0AA'],act:['🧊 干一根冰棍','暑气退散三度']},
-  '处暑':{h:'🏮',v:'离离暑云散，袅袅凉风起',amb:'stars',bg:['#4A3660','#7A4E6E'],act:['🛶 放一盏河灯','灯顺水流，暑气走远']},
-  '白露':{h:'💧',v:'露从今夜白，月是故乡明',amb:'stars',bg:['#3C4A78','#5E6E9C'],act:['✨ 收一滴白露','露水成珠，天凉好个秋']},
-  '秋分':{h:'🌕',v:'金气秋分，风清露冷秋期半',amb:'petal:🍂',bg:['#B0782B','#E8B54D'],act:['🌾 庆一场丰收','稻谷金黄，月圆人圆']},
-  '霜降':{h:'🍁',v:'停车坐爱枫林晚，霜叶红于二月花',amb:'petal:🍁',bg:['#A65A2B','#D98E4A'],act:['🍂 看红叶变色','满山唰地红了']},
-  '立冬':{h:'🧣',v:'冻笔新诗懒写，寒炉美酒时温',amb:'snow',bg:['#5A6E9C','#8AA0C8'],act:['🧤 围上围巾','围巾一裹，冬天请进']},
-  '小雪':{h:'❄️',v:'晚来天欲雪，能饮一杯无',amb:'snow',bg:['#4A5A7E','#7E92BC'],act:['🍵 温一壶热茶','雪小茶热，正合适']},
-  '大雪':{h:'☃️',v:'夜深知雪重，时闻折竹声',amb:'snow',bg:['#37476B','#5E77A8'],act:['⛄ 堆个雪人','雪人戴上了你的围巾'],burst:'snow'},
+  '小寒':{h:'⛄',v:'小寒大寒，冻成一团',amb:'snow',bg:['#41547E','#6E86B4'],act:['🔥 抱个暖炉','暖炉咕嘟，手心先暖了'],
+    fx:['🧣','🧤','☕','🔥','❄️','🏮'],cap:'哈——手心有火了',g:'snow'},
+  '大寒':{h:'🧊',v:'寒夜客来茶当酒，竹炉汤沸火初红',amb:'snow',bg:['#37476B','#5E77A8'],act:['🍵 围炉煮茶','茶沸了，大寒也暖'],
+    fx:['🫖','🍵','🔥','🏮','🧊','✨'],cap:'竹炉汤沸，火初红',g:'snow'},
+  '立春':{h:'🌱',h2:'🌳',v:'律回岁晚冰霜少，春到人间草木知',amb:'petal:🌿',bg:['#5E9B6E','#8FCB9F'],act:['🪴 种下一颗种子','春天发芽啦'],
+    fx:['🌸','🌷','🐦','🦋','🌿','🌼'],cap:'草木知春，发芽啦',g:'grass'},
+  '雨水':{h:'🌂',v:'好雨知时节，当春乃发生',amb:'rain',bg:['#4E7E8A','#7FB0B8'],act:['🌧️ 再下一场春雨','雨丝斜斜，草色遥看近却无'],
+    fx:['☔','🐸','🌱','💧','🌊','🪷'],cap:'好雨知时节',g:'grass'},
+  '惊蛰':{h:'⚡',v:'微雨众卉新，一雷惊蛰始',amb:'rain',bg:['#4A5A7E','#6E7FA8'],act:['🥁 敲一声春雷','轰——小虫子们醒啦'],flash:1,
+    fx:['🌩️','🐛','🐸','🐝','🌱','🪵'],cap:'轰——虫子们伸懒腰',g:'grass'},
+  '春分':{h:'🌸',v:'春分雨脚落声微，柳岸斜风带客归',amb:'petal:🌸',bg:['#B0607A','#E0949F'],act:['🥚 竖蛋挑战','蛋立住了！春分限定成就'],
+    fx:['🥚','🌸','🌸','🦋','🌼','🪁'],cap:'蛋立住了！春分限定成就',g:'grass'},
+  '谷雨':{h:'🍵',v:'谷雨春光晓，山川黛色青',amb:'rain',bg:['#4E8A60','#7FB069'],act:['🫖 泡一盏谷雨茶','新茶入杯，春天回甘'],
+    fx:['🫖','🍃','🌾','🐤','💧','⛰️'],cap:'新茶入杯，春天回甘',g:'grass'},
+  '立夏':{h:'🍒',v:'绿树阴浓夏日长，楼台倒影入池塘',amb:'petal:🍃',bg:['#3E8E6E','#6FBF9A'],act:['🥚 挂上蛋兜','蛋兜挂好，立夏不疰夏'],
+    fx:['🥚','🧵','🍒','🌳','☀️','🐦'],cap:'蛋兜挂好，立夏不疰夏',g:'grass'},
+  '小满':{h:'🌾',v:'小满温和夏意浓，麦秋苗秀雨蒙蒙',amb:'petal:🌿',bg:['#A8802F','#D9B45B'],act:['👀 看看麦穗','麦粒渐满，将熟未熟刚刚好'],
+    fx:['🌾','🌾','🐞','💧','🍈','☀️'],cap:'麦粒渐满，将熟未熟',g:'grass'},
+  '芒种':{h:'🌱',v:'时雨及芒种，四野皆插秧',amb:'rain',bg:['#4E9B6E','#7FC29B'],act:['🌾 插一把秧苗','秧苗立正，等着夏天交作业'],
+    fx:['🌾','👒','🐃','🌧️','🚜','🐤'],cap:'秧苗立正，等夏天交作业',g:'water'},
+  '夏至':{h:'🍜',v:'东边日出西边雨，道是无晴却有晴',amb:'sun',bg:['#D9822B','#F5C97B'],act:['🥢 吃碗凉面','夏至面，吸溜一口长长的夏天'],
+    fx:['🍜','☀️','🌦️','🪷','🐟','🍉'],cap:'吸溜一口长长的夏天',g:'water'},
+  '小暑':{h:'🍉',h2:'🍉',v:'温风忽已到，蝉鸣渐次高',amb:'sun',bg:['#3FA096','#7EC8C0'],act:['🔪 切个西瓜','咔嚓！中间最甜那块归你'],
+    fx:['🍧','🎐','🌻','🦗','💦','🩴'],cap:'咔嚓！最甜那块归你',g:'grass'},
+  '大暑':{h:'🍦',v:'万木此受烁，蝉声噪树林',amb:'sun',bg:['#2E8B87','#5FB0AA'],act:['🧊 干一根冰棍','暑气退散三度'],
+    fx:['🧊','🌞','🐚','🍦','💦','🏖️'],cap:'暑气退散三度',g:'water'},
+  '处暑':{h:'🏮',v:'离离暑云散，袅袅凉风起',amb:'stars',bg:['#4A3660','#7A4E6E'],act:['🛶 放一盏河灯','灯顺水流，暑气走远'],
+    fx:['🏮','🏮','🏮','🌙','✨','🌊'],cap:'灯顺水流，暑气走远',g:'water'},
+  '白露':{h:'💧',v:'露从今夜白，月是故乡明',amb:'stars',bg:['#3C4A78','#5E6E9C'],act:['✨ 收一滴白露','露水成珠，天凉好个秋'],
+    fx:['💧','💧','✨','🌙','🦗','🍐'],cap:'露水成珠，天凉好个秋'},
+  '秋分':{h:'🌕',v:'金气秋分，风清露冷秋期半',amb:'petal:🍂',bg:['#B0782B','#E8B54D'],act:['🌾 庆一场丰收','稻谷金黄，月圆人圆'],
+    fx:['🌾','🌽','🍇','🐿️','🌕','🎏'],cap:'稻谷金黄，月圆人圆',g:'grass'},
+  '霜降':{h:'🍁',v:'停车坐爱枫林晚，霜叶红于二月花',amb:'petal:🍁',bg:['#A65A2B','#D98E4A'],act:['🍂 看红叶变色','满山唰地红了'],
+    fx:['🍁','🍁','🍁','🍂','🌄','🧣'],cap:'满山唰地红了',g:'grass'},
+  '立冬':{h:'🧣',v:'冻笔新诗懒写，寒炉美酒时温',amb:'snow',bg:['#5A6E9C','#8AA0C8'],act:['🧤 围上围巾','围巾一裹，冬天请进'],
+    fx:['🧣','🧤','☕','⛄','🌨️','🛏️'],cap:'围巾一裹，冬天请进',g:'snow'},
+  '小雪':{h:'❄️',v:'晚来天欲雪，能饮一杯无',amb:'snow',bg:['#4A5A7E','#7E92BC'],act:['🍵 温一壶热茶','雪小茶热，正合适'],
+    fx:['🍵','🏮','❄️','🌨️','🕯️','🧣'],cap:'雪小茶热，正合适',g:'snow'},
+  '大雪':{h:'☃️',v:'夜深知雪重，时闻折竹声',amb:'snow',bg:['#37476B','#5E77A8'],act:['⛄ 堆个雪人','雪人戴上了你的围巾'],burst:'snow',
+    fx:['⛄','🧣','🎍','❄️','🌨️','🌙'],cap:'雪人戴上了你的围巾',g:'snow'},
 };
+const TERM_GROUND = {snow:'rgba(255,255,255,.92)', grass:'linear-gradient(180deg,#8FCB9F,#6FAE7F)', water:'linear-gradient(180deg,#7EC8C0,#3FA096)'};
 function termScene(name){
   const m = TERMS_META[name];
   return {
     verse: m.v,
-    html(k,d){ return `<div class="sc" style="background:linear-gradient(180deg,${m.bg[0]},${m.bg[1]})">
+    html(k,d){ return `<div class="sc term" id="termSc" style="background:linear-gradient(180deg,${m.bg[0]},${m.bg[1]})">
       <div class="bar"><button class="back">← 回到日历</button><h2>${name} · 节气</h2><span class="verse">${m.v}</span></div>
       <div class="stage" id="termStage">
+        <div class="term-glow"></div>
+        ${m.g?`<div class="term-ground" style="background:${TERM_GROUND[m.g]}"></div>`:''}
         <div class="term-hero" id="termHero">${m.h}</div>
         <div class="term-name">${name}</div>
         <div class="term-sub">${d.getMonth()+1}月${d.getDate()}日 · 丁未羊年</div>
+        <div class="term-caption">${m.cap||''}</div>
+        <div class="term-goat">🐑</div>
       </div>
       <div class="foot"><button class="act" id="termAct">${m.act[0]}</button></div></div>`},
     init(root){
-      const stage = root.querySelector('#termStage'), hero = root.querySelector('#termHero');
+      const sc = root.querySelector('#termSc'), stage = root.querySelector('#termStage'), hero = root.querySelector('#termHero');
       const amb = m.amb;
-      if (amb==='snow') snowLayer(stage, 55, {min:3,max:7});
-      else if (amb==='rain'){ const n = reduce?8:36; for(let i=0;i<n;i++){ const el=document.createElement('span'); el.className='rain';
-          el.style.left=Math.random()*100+'%'; el.style.animationDuration=(.8+Math.random()*.8)+'s'; el.style.animationDelay=-Math.random()*2+'s'; stage.appendChild(el);} }
-      else if (amb.startsWith('petal')) petalLayer(stage, 26, amb.split(':')[1]);
-      else if (amb==='sun') snowLayer(stage, 30, {min:4,max:9, color:'rgba(255,220,140,.75)'});
-      else if (amb==='stars'){ for(let i=0;i<50;i++){ const s=document.createElement('span'); s.className='qx-star'; const sz=1+Math.random()*2.4;
-          s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random()*2.4}s;opacity:${.3+Math.random()*.7}`; stage.appendChild(s);} }
+      function spawnAmb(frac){
+        if (amb==='snow') snowLayer(stage, Math.round(55*frac), {min:3,max:7});
+        else if (amb==='rain'){ const n = Math.round((reduce?8:36)*frac); for(let i=0;i<n;i++){ const el=document.createElement('span'); el.className='rain';
+            el.style.left=Math.random()*100+'%'; el.style.animationDuration=(.8+Math.random()*.8)+'s'; el.style.animationDelay=-Math.random()*2+'s'; stage.appendChild(el);} }
+        else if (amb.startsWith('petal')) petalLayer(stage, Math.round(26*frac), amb.split(':')[1]);
+        else if (amb==='sun') snowLayer(stage, Math.round(30*frac), {min:4,max:9, color:'rgba(255,220,140,.75)'});
+        else if (amb==='stars'){ const n = Math.round(50*frac); for(let i=0;i<n;i++){ const s=document.createElement('span'); s.className='qx-star'; const sz=1+Math.random()*2.4;
+            s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random()*2.4}s;opacity:${.3+Math.random()*.7}`; stage.appendChild(s);} }
+      }
+      spawnAmb(1);
+      /* 事件元素预排（围绕主视觉一圈，错峰弹出） */
+      const POS=[[50,13],[25,23],[75,23],[14,42],[86,42],[32,60],[68,60],[50,72]];
+      (m.fx||[]).forEach((ch,i)=>{
+        const el=document.createElement('span'); el.className='fx-item'; el.textContent=ch;
+        const p=POS[i%POS.length];
+        el.style.left=`calc(${p[0]}% - 22px)`; el.style.top=p[1]+'%';
+        el.style.fontSize=(36+(i%3)*8)+'px'; el.style.transitionDelay=(i*110)+'ms';
+        stage.appendChild(el);
+      });
       const doAct = ()=>{
+        /* 重进事件模式：先摘 class 复位，再触发弹出 */
+        sc.classList.remove('event'); void sc.offsetWidth; sc.classList.add('event');
+        if (m.h2) hero.textContent = m.h2;
         hero.classList.remove('tap'); void hero.offsetWidth; hero.classList.add('tap');
         pop(m.flash?'boom':'ding');
         if (m.flash){ const f=document.createElement('div'); f.className='cj-flash'; stage.appendChild(f); setTimeout(()=>f.remove(),320); }
-        if (m.burst==='snow') snowLayer(stage, 24, {min:3,max:7});
+        if (m.burst==='snow') snowLayer(stage, 30, {min:3,max:7});
+        spawnAmb(.55); /* 氛围粒子加倍 */
         toast(m.act[1]);
       };
       root.querySelector('#termAct').addEventListener('click', doAct);
