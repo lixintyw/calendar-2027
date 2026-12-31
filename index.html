@@ -74,6 +74,7 @@ input[type="date"]{
   transform:rotate(-6deg);
 }
 .seal.big{width:64px;height:64px;border-radius:16px;font-size:34px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55), inset 0 0 0 6px var(--red), 0 8px 18px rgba(228,87,76,.35)}
+.cseal.g{background:#4E8A60;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6), inset 0 0 0 2.5px #4E8A60}
 
 /* ============ 年历 ============ */
 main{max-width:1180px;margin:0 auto;padding:14px 20px 60px;
@@ -321,6 +322,20 @@ main{max-width:1180px;margin:0 auto;padding:14px 20px 60px;
 .conf{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;pointer-events:none;
   animation:cf linear forwards}
 @keyframes cf{to{transform:translateY(118vh) rotate(540deg)}}
+/* —— 节气通用 —— */
+.term-hero{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);
+  font-size:clamp(92px,15vw,150px);filter:drop-shadow(0 14px 22px rgba(0,0,0,.28));
+  animation:bob 3.2s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translate(-50%,-56%)}}
+.term-hero.tap{animation:heroPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes heroPop{40%{transform:translate(-50%,-50%) scale(1.35) rotate(8deg)}}
+.term-name{position:absolute;left:50%;top:62%;transform:translateX(-50%);color:#fff;
+  font-family:var(--font-disp);font-size:clamp(22px,3.6vw,32px);letter-spacing:10px;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);white-space:nowrap}
+.term-sub{position:absolute;left:50%;top:calc(62% + 52px);transform:translateX(-50%);
+  color:rgba(255,255,255,.85);font-size:13.5px;letter-spacing:3px;white-space:nowrap}
+.petal{position:absolute;top:-34px;pointer-events:none;animation:petalFall ease-in-out infinite}
+@keyframes petalFall{to{transform:translateY(112vh) rotate(340deg)}}
 /* toast */
 #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);z-index:90;background:var(--ink);
   color:#FFF6E9;padding:12px 22px;border-radius:999px;font-size:14px;transition:transform .4s cubic-bezier(.3,1.2,.4,1);max-width:88vw;text-align:center}
@@ -350,7 +365,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 44px;color:var(--ink-soft);
     </svg>
     <div class="title">
       <h1>二〇二七 · <em>丁未羊年</em> 氛围日历</h1>
-      <p>点一圈红印章，跳进节日里 —— 共 365 份小期待</p>
+      <p>点红印章进节日，点绿印章进节气 —— 共 365 份小期待</p>
     </div>
     <div class="clockbox">
       <div class="clock"><span class="dot"></span><span id="clockText">--:--:--</span><span id="clockDate"></span></div>
@@ -423,7 +438,9 @@ function render(){
       const k = iso(2027,m,d), wd = new Date(2027,m-1,d).getDay();
       const lu = lunarOf(k), tags = tagsOf(k);
       const fest = (DATA.fests[k]||[])[0];
-      const seal = fest && SCENE_KEYS.includes(fest) ? `<span class="cseal">${FEST_SEAL[fest]}</span>` : '';
+      const term = DATA.terms[k];
+      const seal = fest && SCENE_KEYS.includes(fest) ? `<span class="cseal">${FEST_SEAL[fest]}</span>`
+        : (!fest && term && TERMS_META[term]) ? `<span class="cseal g">${term[0]}</span>` : '';
       const cls = ['cell', wd===0||wd===6?'we':'', fest?'fest':'', !fest&&DATA.terms[k]?'term':'', k===refKey?'today':''].filter(Boolean).join(' ');
       cells += `<button class="${cls}" data-k="${k}" aria-label="2027年${m}月${d}日 ${lu} ${tags.map(t=>t.t).join(' ')}">
         <span class="d">${d}</span><span class="l">${fest?fest:(DATA.terms[k]||lu)}</span>${seal}</button>`;
@@ -436,7 +453,6 @@ function render(){
   }
   yearEl.innerHTML = html;
 }
-render();
 
 /* 节日印章快捷条 */
 (function(){
@@ -488,6 +504,8 @@ function openSheet(k){
   const luFull = /^[一二三四五六七八九十冬腊]月$/.test(raw) ? raw + '初一' : raw;
   const tags = tagsOf(k), dd = daysDiff(k);
   const mainFest = (DATA.fests[k]||[]).find(f=>SCENE_KEYS.includes(f));
+  const term = DATA.terms[k];
+  const goTerm = !mainFest && term && TERMS_META[term];
   const cd = dd === 0 ? '就是今天！🎉' : dd > 0 ? `还有 <b>${dd}</b> 天` : `<b>${-dd}</b> 天前`;
   sheetBody.innerHTML = `
     <div class="sh-top">
@@ -496,14 +514,16 @@ function openSheet(k){
         <div class="lu">农历${luFull}</div>
         <div style="color:var(--ink-soft)">二〇二七年 · 丁未羊年</div>
       </div>
-      ${mainFest?`<div class="seal big" style="margin-left:auto">${FEST_SEAL[mainFest]}</div>`:''}
+      ${mainFest?`<div class="seal big" style="margin-left:auto">${FEST_SEAL[mainFest]}</div>`
+        :goTerm?`<div class="seal big" style="margin-left:auto;background:#4E8A60;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55), inset 0 0 0 6px #4E8A60, 0 8px 18px rgba(78,138,96,.35)">${term[0]}</div>`:''}
     </div>
     <div class="sh-tags">${tags.map(t=>`<span class="tag ${t.c}">${t.t}</span>`).join('')||'<span class="tag t">平常的一天</span>'}</div>
     <div class="sh-cd">${cd}</div>
-    ${mainFest?`<button class="sh-scene" id="goScene"><span class="s">${FEST_SEAL[mainFest]}</span>进入${mainFest}氛围</button>`:''}`;
+    ${mainFest?`<button class="sh-scene" id="goScene"><span class="s">${FEST_SEAL[mainFest]}</span>进入${mainFest}氛围</button>`
+      :goTerm?`<button class="sh-scene" id="goScene" style="background:#4E8A60;box-shadow:0 5px 0 #35623f"><span class="s" style="color:#4E8A60">${term[0]}</span>进入${term}氛围</button>`:''}`;
   backdrop.classList.add('show'); sheet.classList.add('show');
   const btn = $('#goScene');
-  if (btn) btn.addEventListener('click', e=>{ closeSheet(); openScene(mainFest, e.target.closest('button')); });
+  if (btn) btn.addEventListener('click', e=>{ closeSheet(); openScene(mainFest||term, e.target.closest('button'), k); });
 }
 function closeSheet(){ sheet.classList.remove('show'); backdrop.classList.remove('show'); clearPicked(); }
 backdrop.addEventListener('click', closeSheet);
@@ -514,11 +534,14 @@ yearEl.addEventListener('click', e=>{
 /* 印章直接从格子里进场景 */
 yearEl.addEventListener('dblclick', e=>{
   const cell = e.target.closest('.cell'); if(!cell) return;
-  const f = (DATA.fests[cell.dataset.k]||[]).find(f=>SCENE_KEYS.includes(f));
-  if (f){ closeSheet(); openScene(f, cell); }
+  const k = cell.dataset.k;
+  const f = (DATA.fests[k]||[]).find(f=>SCENE_KEYS.includes(f));
+  if (f){ closeSheet(); openScene(f, cell, k); return; }
+  const t = DATA.terms[k];
+  if (t && TERMS_META[t]){ closeSheet(); openScene(t, cell, k); }
 });
 $('#chips').addEventListener('click', e=>{
-  const chip = e.target.closest('.chip'); if(!chip) return;
+  const chip = e.target.closest('.chip'); if(!chip || !chip.dataset.f) return;
   openScene(chip.dataset.f, chip);
 });
 
@@ -557,13 +580,14 @@ window.addEventListener('load', ()=>{
 /* ===== 氛围场景 ===== */
 const sceneLayer = $('#sceneLayer'), sceneIn = $('#sceneIn');
 let sceneCleanup = null;
-function openScene(fest, srcEl){
-  const k = Object.keys(DATA.fests).find(k=>(DATA.fests[k]||[]).includes(fest));
+function openScene(fest, srcEl, key){
+  const k = key || Object.keys(DATA.fests).find(k=>(DATA.fests[k]||[]).includes(fest));
+  if (!k) return;
   const d = new Date(k+'T00:00:00');
   const rect = srcEl ? srcEl.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0};
   sceneIn.style.setProperty('--cx', (rect.left+rect.width/2)+'px');
   sceneIn.style.setProperty('--cy', (rect.top+rect.height/2)+'px');
-  const sc = SCENES[fest] || defaultScene;
+  const sc = SCENES[fest] || (TERMS_META[fest] ? termScene(fest) : defaultScene);
   sceneIn.innerHTML = sc.html(k, d);
   sceneLayer.classList.add('open');
   requestAnimationFrame(()=>requestAnimationFrame(()=>sceneLayer.classList.add('shown')));
@@ -598,7 +622,15 @@ function snowLayer(stage, n, opts={}){
   let h = '';
   for (let i=0;i<n;i++){
     const s = opts.min+(Math.random()*((opts.max||opts.min*2)-opts.min));
-    h += `<span class="snow" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.6};animation-duration:${5+Math.random()*8}s;animation-delay:-${Math.random()*10}s"></span>`;
+    h += `<span class="snow" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.6};${opts.color?`background:${opts.color};`:''}animation-duration:${5+Math.random()*8}s;animation-delay:-${Math.random()*10}s"></span>`;
+  }
+  stage.insertAdjacentHTML('beforeend', h);
+}
+function petalLayer(stage, n, ch){
+  if (reduce) n = Math.min(n, 10);
+  let h = '';
+  for (let i=0;i<n;i++){
+    h += `<span class="petal" style="left:${Math.random()*100}%;font-size:${14+Math.random()*14}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s">${ch}</span>`;
   }
   stage.insertAdjacentHTML('beforeend', h);
 }
@@ -905,6 +937,76 @@ function confetti(stage){
     stage.appendChild(c);
   }
 }
+
+/* ===== 二十四节气氛围（模板场景） ===== */
+/* h:主视觉 amb:氛围粒子(rain/snow/petal:emoji/sun/stars) bg:渐变 act:[按钮,反馈语] flash:春雷闪光 */
+const TERMS_META = {
+  '小寒':{h:'⛄',v:'小寒大寒，冻成一团',amb:'snow',bg:['#41547E','#6E86B4'],act:['🔥 抱个暖炉','暖炉咕嘟，手心先暖了']},
+  '大寒':{h:'🧊',v:'寒夜客来茶当酒，竹炉汤沸火初红',amb:'snow',bg:['#37476B','#5E77A8'],act:['🍵 围炉煮茶','茶沸了，大寒也暖']},
+  '立春':{h:'🌱',v:'律回岁晚冰霜少，春到人间草木知',amb:'petal:🌿',bg:['#5E9B6E','#8FCB9F'],act:['🪴 种下一颗种子','春天发芽啦']},
+  '雨水':{h:'🌂',v:'好雨知时节，当春乃发生',amb:'rain',bg:['#4E7E8A','#7FB0B8'],act:['🌧️ 再下一场春雨','雨丝斜斜，草色遥看近却无']},
+  '惊蛰':{h:'⚡',v:'微雨众卉新，一雷惊蛰始',amb:'rain',bg:['#4A5A7E','#6E7FA8'],act:['🥁 敲一声春雷','轰——小虫子们醒啦'],flash:1},
+  '春分':{h:'🌸',v:'春分雨脚落声微，柳岸斜风带客归',amb:'petal:🌸',bg:['#B0607A','#E0949F'],act:['🥚 竖蛋挑战','蛋立住了！春分限定成就']},
+  '谷雨':{h:'🍵',v:'谷雨春光晓，山川黛色青',amb:'rain',bg:['#4E8A60','#7FB069'],act:['🫖 泡一盏谷雨茶','新茶入杯，春天回甘']},
+  '立夏':{h:'🍒',v:'绿树阴浓夏日长，楼台倒影入池塘',amb:'petal:🍃',bg:['#3E8E6E','#6FBF9A'],act:['🥚 挂上蛋兜','蛋兜挂好，立夏不疰夏']},
+  '小满':{h:'🌾',v:'小满温和夏意浓，麦秋苗秀雨蒙蒙',amb:'petal:🌿',bg:['#A8802F','#D9B45B'],act:['👀 看看麦穗','麦粒渐满，将熟未熟刚刚好']},
+  '芒种':{h:'🌱',v:'时雨及芒种，四野皆插秧',amb:'rain',bg:['#4E9B6E','#7FC29B'],act:['🌾 插一把秧苗','秧苗立正，等着夏天交作业']},
+  '夏至':{h:'🍜',v:'东边日出西边雨，道是无晴却有晴',amb:'sun',bg:['#D9822B','#F5C97B'],act:['🥢 吃碗凉面','夏至面，吸溜一口长长的夏天']},
+  '小暑':{h:'🍉',v:'温风忽已到，蝉鸣渐次高',amb:'sun',bg:['#3FA096','#7EC8C0'],act:['🔪 切个西瓜','咔嚓！中间最甜那块归你']},
+  '大暑':{h:'🍦',v:'万木此受烁，蝉声噪树林',amb:'sun',bg:['#2E8B87','#5FB0AA'],act:['🧊 干一根冰棍','暑气退散三度']},
+  '处暑':{h:'🏮',v:'离离暑云散，袅袅凉风起',amb:'stars',bg:['#4A3660','#7A4E6E'],act:['🛶 放一盏河灯','灯顺水流，暑气走远']},
+  '白露':{h:'💧',v:'露从今夜白，月是故乡明',amb:'stars',bg:['#3C4A78','#5E6E9C'],act:['✨ 收一滴白露','露水成珠，天凉好个秋']},
+  '秋分':{h:'🌕',v:'金气秋分，风清露冷秋期半',amb:'petal:🍂',bg:['#B0782B','#E8B54D'],act:['🌾 庆一场丰收','稻谷金黄，月圆人圆']},
+  '霜降':{h:'🍁',v:'停车坐爱枫林晚，霜叶红于二月花',amb:'petal:🍁',bg:['#A65A2B','#D98E4A'],act:['🍂 看红叶变色','满山唰地红了']},
+  '立冬':{h:'🧣',v:'冻笔新诗懒写，寒炉美酒时温',amb:'snow',bg:['#5A6E9C','#8AA0C8'],act:['🧤 围上围巾','围巾一裹，冬天请进']},
+  '小雪':{h:'❄️',v:'晚来天欲雪，能饮一杯无',amb:'snow',bg:['#4A5A7E','#7E92BC'],act:['🍵 温一壶热茶','雪小茶热，正合适']},
+  '大雪':{h:'☃️',v:'夜深知雪重，时闻折竹声',amb:'snow',bg:['#37476B','#5E77A8'],act:['⛄ 堆个雪人','雪人戴上了你的围巾'],burst:'snow'},
+};
+function termScene(name){
+  const m = TERMS_META[name];
+  return {
+    verse: m.v,
+    html(k,d){ return `<div class="sc" style="background:linear-gradient(180deg,${m.bg[0]},${m.bg[1]})">
+      <div class="bar"><button class="back">← 回到日历</button><h2>${name} · 节气</h2><span class="verse">${m.v}</span></div>
+      <div class="stage" id="termStage">
+        <div class="term-hero" id="termHero">${m.h}</div>
+        <div class="term-name">${name}</div>
+        <div class="term-sub">${d.getMonth()+1}月${d.getDate()}日 · 丁未羊年</div>
+      </div>
+      <div class="foot"><button class="act" id="termAct">${m.act[0]}</button></div></div>`},
+    init(root){
+      const stage = root.querySelector('#termStage'), hero = root.querySelector('#termHero');
+      const amb = m.amb;
+      if (amb==='snow') snowLayer(stage, 55, {min:3,max:7});
+      else if (amb==='rain'){ const n = reduce?8:36; for(let i=0;i<n;i++){ const el=document.createElement('span'); el.className='rain';
+          el.style.left=Math.random()*100+'%'; el.style.animationDuration=(.8+Math.random()*.8)+'s'; el.style.animationDelay=-Math.random()*2+'s'; stage.appendChild(el);} }
+      else if (amb.startsWith('petal')) petalLayer(stage, 26, amb.split(':')[1]);
+      else if (amb==='sun') snowLayer(stage, 30, {min:4,max:9, color:'rgba(255,220,140,.75)'});
+      else if (amb==='stars'){ for(let i=0;i<50;i++){ const s=document.createElement('span'); s.className='qx-star'; const sz=1+Math.random()*2.4;
+          s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random()*2.4}s;opacity:${.3+Math.random()*.7}`; stage.appendChild(s);} }
+      const doAct = ()=>{
+        hero.classList.remove('tap'); void hero.offsetWidth; hero.classList.add('tap');
+        pop(m.flash?'boom':'ding');
+        if (m.flash){ const f=document.createElement('div'); f.className='cj-flash'; stage.appendChild(f); setTimeout(()=>f.remove(),320); }
+        if (m.burst==='snow') snowLayer(stage, 24, {min:3,max:7});
+        toast(m.act[1]);
+      };
+      root.querySelector('#termAct').addEventListener('click', doAct);
+      hero.addEventListener('click', doAct);
+    }
+  };
+}
+
+/* ===== 首屏渲染 & 节气快捷条（须在 TERMS_META 定义之后） ===== */
+render();
+(function(){
+  const tks = Object.keys(DATA.terms).sort();
+  const nk = tks.find(k=>k>=refKey && TERMS_META[DATA.terms[k]]) || tks.find(k=>TERMS_META[DATA.terms[k]]);
+  const t = DATA.terms[nk];
+  $('#chips').insertAdjacentHTML('beforeend',
+    `<button class="chip" id="termChip" style="border-color:#8FCB9F"><span class="seal" style="background:#4E8A60;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 0 3.5px #4E8A60">${t[0]}</span>下一个节气 · ${t}<small style="color:var(--ink-soft);margin-left:2px">${+nk.slice(5,7)}/${+nk.slice(8,10)}</small></button>`);
+  $('#termChip').addEventListener('click', ()=>openScene(t, $('#termChip'), nk));
+})();
 </script>
 </body>
 </html>
